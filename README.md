@@ -3,9 +3,17 @@
 Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic
 weather and far more overtaking. By Alex Sanchez.
 
-- **Addon:** `alexs.f1m-more-action` 1.3.2, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
+- **Addon:** `alexs.f1m-more-action` 1.3.3, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
 - **Settings:** Intensity (Realistic, Spicy, Chaos, Mayhem) and Edition (Standard, No extra punctures or pit errors,
   Strategy). A change applies the next time the game starts.
+
+## Custom tracks and your saves
+
+Custom tracks (the Swofty Launcher ones such as Adelaide, Jerez and the rest) race with the race data of the base
+track they are built on, so More Action applies there just as it does on that base track. More Action never writes
+to your save or the game database, only to the race simulation files, so turning it on or off won't damage a career.
+The only risk with a custom track is turning its addon off while the track is still on a career's calendar (the
+launcher warns you).
 
 ## How it is built
 

@@ -34,12 +34,18 @@ define(["require", "exports"], function (require, exports) {
         let visible = false;
         let timer = null;
 
-        std.events.on("session:start", () => {
+        function show() {
             visible = true;
             if (timer)
                 timer.remove();
             timer = std.after(SHOW_MS, () => { visible = false; timer = null; });
-        });
+        }
+
+        std.events.on("session:start", show);
+        // [1.3.3] A save loaded with a session already running sends no session:start for it: show it once now.
+        const session = std.race && std.race.session;
+        if (session && session.inSession === true)
+            show();
 
         function Badge(props) {
             if (!visible || !intensity || edition === null)

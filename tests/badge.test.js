@@ -67,6 +67,31 @@ test("registro roto: vuelve a std.option sin fallar", () => {
     assert.match(render(std), /CHAOS/);
 });
 
+test("sesión ya en marcha al cargar: sale sin esperar a session:start", () => {
+    const std = fakeStd();
+    std.race = { session: { inSession: true } };
+    loadAmd(MAIN).load(std);
+    const text = render(std);
+    assert.match(text, /CHAOS/);
+    assert.equal(std.timers.at(-1).ms, 6000);
+    std.fire();
+    assert.equal(render(std), "");
+});
+
+test("sin sesión en marcha al cargar: no sale", () => {
+    const std = fakeStd();
+    std.race = { session: { inSession: false } };
+    loadAmd(MAIN).load(std);
+    assert.equal(render(std), "");
+});
+
+test("sin std.race: no falla", () => {
+    const std = fakeStd();
+    delete std.race;
+    assert.doesNotThrow(() => loadAmd(MAIN).load(std));
+    assert.equal(render(std), "");
+});
+
 test("opción desconocida: no sale y no falla", () => {
     const std = fakeStd({ intensity: null, edition: "weird" });
     loadAmd(MAIN).load(std);

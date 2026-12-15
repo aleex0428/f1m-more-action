@@ -1,3 +1,14 @@
+# 1.3.3
+
+A small release: the race simulation is exactly the 1.3.2 one (the 12 pak sets are unchanged).
+
+- The manifest links the public repository (github.com/aleex0428/f1m-more-action), so the Addon Browser shows a
+  Source code button.
+- A note on custom tracks and your saves in the README and the Overtake.gg files: custom tracks race with their base
+  track's race data, so More Action applies there too, and it never writes to your save or the game database.
+- The in-race badge also shows when you load a save with a session already running.
+- (Author's pipeline) A README placeholder written with capitals now stops the build instead of being published.
+
 # 1.3.2
 
 Still no database: compatibility is exactly as in 1.3.
