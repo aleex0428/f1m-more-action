@@ -1,0 +1,35 @@
+/* More Action in-race badge, in the "Velocidad" logo style: heavy italic, white on dark, red speed stroke.
+   Gameface: flexbox only, sizes in vh, no var() with a fallback. */
+.ma-badge {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 1.2vh;
+    padding: 0.5vh 1.6vh 0.5vh 1.2vh;
+    background-color: rgba(22, 24, 29, 0.92);
+    border-left: 0.5vh solid #e8402f;
+    border-radius: 0.4vh;
+    transform: skewX(-12deg);
+}
+
+.ma-badge-name,
+.ma-badge-intensity,
+.ma-badge-edition {
+    font-family: F1Font;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1.6vh;
+    letter-spacing: 0.1vh;
+    color: #f2f2f2;
+}
+
+.ma-badge-intensity {
+    margin-left: 1.2vh;
+    padding-left: 1.2vh;
+    border-left: 0.3vh solid #e8402f;
+}
+
+.ma-badge-edition {
+    margin-left: 1vh;
+    color: #e8402f;
+}

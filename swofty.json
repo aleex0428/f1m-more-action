@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "alexs.f1m-more-action",
+  "name": "More Action",
+  "version": "1.3.2",
+  "author": "Alex Sanchez",
+  "description": "Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic weather and far more overtaking. Pick how far it goes and which edition in its settings.",
+  "license": "UNLICENSED",
+  "kind": [
+    "pak",
+    "ui"
+  ],
+  "category": "gameplay",
+  "compat": {
+    "game": "f1_manager_24",
+    "std": "^1"
+  },
+  "entry": "swofty/addons/alexs.f1m-more-action/main.js",
+  "icon": "icon.png",
+  "options": [
+    {
+      "id": "intensity",
+      "type": "choice",
+      "label": "Intensity",
+      "description": "How eventful races get. Realistic: calibrated to real F1, not to spectacle. Spicy: more action, still believable. Chaos: frequent interruptions. Mayhem: no limits, not realistic by design. Applies the next time the game starts.",
+      "values": [
+        {
+          "value": "realistic",
+          "label": "Realistic"
+        },
+        {
+          "value": "spicy",
+          "label": "Spicy"
+        },
+        {
+          "value": "chaos",
+          "label": "Chaos"
+        },
+        {
+          "value": "mayhem",
+          "label": "Mayhem"
+        }
+      ],
+      "default": "realistic"
+    },
+    {
+      "id": "edition",
+      "type": "choice",
+      "label": "Edition",
+      "description": "Standard: the intensity as it is. No extra punctures or pit errors: punctures and pit stops as the base game ships them. Strategy: spread-out stints and a sharper tyre cliff; the riskiest, try a short season first. Applies the next time the game starts.",
+      "values": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "no-pit-puncture",
+          "label": "No extra punctures or pit errors"
+        },
+        {
+          "value": "strategy",
+          "label": "Strategy"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "id": "race_badge",
+      "type": "toggle",
+      "label": "In-race badge",
+      "description": "Shows the intensity and edition for a few seconds at the start of every race weekend session.",
+      "default": true
+    }
+  ],
+  "paks": [
+    {
+      "set": "realistic_standard",
+      "when": {
+        "intensity": "realistic",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "realistic_no-pit-puncture",
+      "when": {
+        "intensity": "realistic",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "realistic_strategy",
+      "when": {
+        "intensity": "realistic",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "spicy_standard",
+      "when": {
+        "intensity": "spicy",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "spicy_no-pit-puncture",
+      "when": {
+        "intensity": "spicy",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "spicy_strategy",
+      "when": {
+        "intensity": "spicy",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "chaos_standard",
+      "when": {
+        "intensity": "chaos",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "chaos_no-pit-puncture",
+      "when": {
+        "intensity": "chaos",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "chaos_strategy",
+      "when": {
+        "intensity": "chaos",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "mayhem_standard",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "mayhem_no-pit-puncture",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "mayhem_strategy",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "strategy"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# More Action for F1 Manager 2024 (Swofty Launcher)
+
+Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic
+weather and far more overtaking. By Alex Sanchez.
+
+- **Addon:** `alexs.f1m-more-action` 1.3.2, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
+- **Settings:** Intensity (Realistic, Spicy, Chaos, Mayhem) and Edition (Standard, No extra punctures or pit errors,
+  Strategy). A change applies the next time the game starts.
+
+## How it is built
+
+A `pak` addon: `paks/` holds twelve prebuilt Unreal pak sets (`<intensity>_<edition>.pak/.utoc/.ucas`), and
+`swofty.json` mounts the one the two settings name (`paks` with `when`). They change the game's race simulation data
+(`F1Manager24/Content/RaceSim/...` and two pit stop error curves), never its database.
+
+## Where the numbers live
+
+The mod is made in the author's own pipeline, `C:\Users\alexs\Desktop\Games Mods\games\F1Manager24\` (see its
+`CONTEXTO.md`): the numbers are in `build/variants.py`, the texts in `build/docs.py`, the roadmap in `build/roadmap.md`,
+and `powershell -File build/build.ps1 -Version X.Y` builds `dist/vX.Y/`. This folder is the Swofty Launcher addon made from
+that build: `python -I tools/f1m.py import-dist X.Y --apply` copies its twelve variants in as the pak sets, after comparing
+them package by package with what is here (1.3 compares equal to what Swofty published).
+
+## Working on it (this project)
+
+```text
+python -I tools/f1m.py inventory f1m-more-action        what each set holds and how the sets differ
+python -I tools/f1m.py check f1m-more-action            the manifest, every set and every combination of settings
+python -I tools/f1m.py pack f1m-more-action             dist/alexs.f1m-more-action-<version>.zip for publishing
+python -I tools/f1m.py install f1m-more-action          (plan only; --apply installs it in an F1 Manager 2024 profile)
+```
+
+Publishing is done by the author at https://publish.f1.swofty.net (the listing's publisher is his account).
