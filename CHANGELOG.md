@@ -1,3 +1,30 @@
+# 1.3.4
+
+Softer tyres, a new Intensity "Custom", and the race summary and badge.
+
+- **Softer tyres** in all four intensities, after reports of tyres lasting under 3 laps (and soft tyres overheating after 4
+  at Singapore). Three things were eased: overheating wears the tyre less, tyres heat up more slowly, and wear per
+  corner is lower. The thermal window and the difference between soft and hard are unchanged, and the Strategy edition
+  keeps its sharper cliff.
+- **Intensity "Custom"**: pick Realistic, Spicy, Chaos or Mayhem separately for three blocks, with three new options:
+  - **Race action**: incidents and crashes, race control and flags, overtaking, the weather itself, failures and camera.
+  - **Strategy**: the AI's strategy and how it reads its tyres, tactics, pit stops and pit-stop errors, the AI's weather
+    forecast and the AI's retirements.
+  - **Tyres**: thermal window, heating, compounds, wear, green track, degradation cliff and punctures.
+  The Edition applies to all three blocks. Crashes can't be a block of their own: the game shares their files with the
+  rest of race action (overtaking, flags, weather...), so they sit in Race action.
+- Mixes are not calibrated like the four intensities: they combine blocks tuned separately, so expect them to feel less
+  balanced. The badge shows "CUSTOM" and "RACE X · STRATEGY Y · TYRES Z".
+- The Overtake.gg ZIP (manual install, no launcher) keeps the four intensities only, without Custom.
+
+- Race summary: at the chequered flag of every race and sprint, for 10 seconds, what it had: safety cars, virtual
+  safety cars, red flags, retirements and overtakes ("CLEAN RACE" when none). Setting **Race summary** turns it off.
+  It doesn't show for a save loaded with the race already running, since the count would be partial.
+- The in-race badge takes the intensity's colour (Realistic green, Spicy amber, Chaos orange, Mayhem red) and fades
+  in and out. New setting **Badge sessions**: every session (as before) or race and sprint only.
+- README: More Action doesn't mix with other race-sim mods such as Realistic Racing, whose paks change the same race
+  simulation (a startup crash was reported with both installed), and how to go back to a clean game.
+
 # 1.3.3
 
 A small release: the race simulation is exactly the 1.3.2 one (the 12 pak sets are unchanged).

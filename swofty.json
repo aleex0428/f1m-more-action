@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "alexs.f1m-more-action",
   "name": "More Action",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "author": "Alex Sanchez",
   "description": "Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic weather and far more overtaking. Pick how far it goes and which edition in its settings.",
   "license": "UNLICENSED",
@@ -23,7 +23,7 @@
       "id": "intensity",
       "type": "choice",
       "label": "Intensity",
-      "description": "How eventful races get. Realistic: calibrated to real F1, not to spectacle. Spicy: more action, still believable. Chaos: frequent interruptions. Mayhem: no limits, not realistic by design. Applies the next time the game starts.",
+      "description": "How eventful races get. Realistic: calibrated to real F1. Spicy: more action, believable. Chaos: frequent interruptions. Mayhem: no limits, not realistic. Custom: pick race action, strategy and tyres apart. Applies the next time the game starts.",
       "values": [
         {
           "value": "realistic",
@@ -40,6 +40,10 @@
         {
           "value": "mayhem",
           "label": "Mayhem"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
         }
       ],
       "default": "realistic"
@@ -66,95 +70,650 @@
       "default": "standard"
     },
     {
+      "id": "race_level",
+      "type": "choice",
+      "label": "Custom: race action",
+      "description": "Used only with Intensity: Custom. Mixes are not calibrated like the four intensities. Applies the next time the game starts.",
+      "values": [
+        {
+          "value": "realistic",
+          "label": "Realistic"
+        },
+        {
+          "value": "spicy",
+          "label": "Spicy"
+        },
+        {
+          "value": "chaos",
+          "label": "Chaos"
+        },
+        {
+          "value": "mayhem",
+          "label": "Mayhem"
+        }
+      ],
+      "default": "realistic"
+    },
+    {
+      "id": "strategy_level",
+      "type": "choice",
+      "label": "Custom: strategy",
+      "description": "Used only with Intensity: Custom. Mixes are not calibrated like the four intensities. Applies the next time the game starts.",
+      "values": [
+        {
+          "value": "realistic",
+          "label": "Realistic"
+        },
+        {
+          "value": "spicy",
+          "label": "Spicy"
+        },
+        {
+          "value": "chaos",
+          "label": "Chaos"
+        },
+        {
+          "value": "mayhem",
+          "label": "Mayhem"
+        }
+      ],
+      "default": "realistic"
+    },
+    {
+      "id": "tyres_level",
+      "type": "choice",
+      "label": "Custom: tyres",
+      "description": "Used only with Intensity: Custom. Mixes are not calibrated like the four intensities. Applies the next time the game starts.",
+      "values": [
+        {
+          "value": "realistic",
+          "label": "Realistic"
+        },
+        {
+          "value": "spicy",
+          "label": "Spicy"
+        },
+        {
+          "value": "chaos",
+          "label": "Chaos"
+        },
+        {
+          "value": "mayhem",
+          "label": "Mayhem"
+        }
+      ],
+      "default": "realistic"
+    },
+    {
       "id": "race_badge",
       "type": "toggle",
       "label": "In-race badge",
       "description": "Shows the intensity and edition for a few seconds at the start of every race weekend session.",
       "default": true
+    },
+    {
+      "id": "badge_sessions",
+      "type": "choice",
+      "label": "Badge sessions",
+      "description": "Where the in-race badge shows. Every session: practice, qualifying, sprint and race. Race and sprint only: just when it counts.",
+      "values": [
+        {
+          "value": "all",
+          "label": "Every session"
+        },
+        {
+          "value": "race",
+          "label": "Race and sprint only"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "id": "race_summary",
+      "type": "toggle",
+      "label": "Race summary",
+      "description": "At the chequered flag of every race and sprint, shows for a few seconds what it had: safety cars, virtual safety cars, red flags, retirements and overtakes.",
+      "default": true
     }
   ],
   "paks": [
     {
-      "set": "realistic_standard",
+      "set": "race_realistic_standard",
       "when": {
         "intensity": "realistic",
         "edition": "standard"
       }
     },
     {
-      "set": "realistic_no-pit-puncture",
+      "set": "race_spicy_standard",
+      "when": {
+        "intensity": "spicy",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "race_chaos_standard",
+      "when": {
+        "intensity": "chaos",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "race_mayhem_standard",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "race_realistic_standard_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "realistic",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "race_spicy_standard_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "spicy",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "race_chaos_standard_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "chaos",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "race_mayhem_standard_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "mayhem",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "strategy_realistic_standard",
+      "when": {
+        "intensity": "realistic",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "strategy_spicy_standard",
+      "when": {
+        "intensity": "spicy",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "strategy_chaos_standard",
+      "when": {
+        "intensity": "chaos",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "strategy_mayhem_standard",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "strategy_realistic_standard_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "realistic",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "strategy_spicy_standard_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "spicy",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "strategy_chaos_standard_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "chaos",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "strategy_mayhem_standard_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "mayhem",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "tyres_realistic_standard",
+      "when": {
+        "intensity": "realistic",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "tyres_spicy_standard",
+      "when": {
+        "intensity": "spicy",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "tyres_chaos_standard",
+      "when": {
+        "intensity": "chaos",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "tyres_mayhem_standard",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "tyres_realistic_standard_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "realistic",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "tyres_spicy_standard_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "spicy",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "tyres_chaos_standard_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "chaos",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "tyres_mayhem_standard_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "mayhem",
+        "edition": "standard"
+      }
+    },
+    {
+      "set": "race_realistic_no-pit-puncture",
       "when": {
         "intensity": "realistic",
         "edition": "no-pit-puncture"
       }
     },
     {
-      "set": "realistic_strategy",
+      "set": "race_spicy_no-pit-puncture",
+      "when": {
+        "intensity": "spicy",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "race_chaos_no-pit-puncture",
+      "when": {
+        "intensity": "chaos",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "race_mayhem_no-pit-puncture",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "race_realistic_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "realistic",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "race_spicy_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "spicy",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "race_chaos_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "chaos",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "race_mayhem_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "mayhem",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "strategy_realistic_no-pit-puncture",
+      "when": {
+        "intensity": "realistic",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "strategy_spicy_no-pit-puncture",
+      "when": {
+        "intensity": "spicy",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "strategy_chaos_no-pit-puncture",
+      "when": {
+        "intensity": "chaos",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "strategy_mayhem_no-pit-puncture",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "strategy_realistic_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "realistic",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "strategy_spicy_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "spicy",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "strategy_chaos_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "chaos",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "strategy_mayhem_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "mayhem",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "tyres_realistic_no-pit-puncture",
+      "when": {
+        "intensity": "realistic",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "tyres_spicy_no-pit-puncture",
+      "when": {
+        "intensity": "spicy",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "tyres_chaos_no-pit-puncture",
+      "when": {
+        "intensity": "chaos",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "tyres_mayhem_no-pit-puncture",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "tyres_realistic_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "realistic",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "tyres_spicy_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "spicy",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "tyres_chaos_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "chaos",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "tyres_mayhem_no-pit-puncture_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "mayhem",
+        "edition": "no-pit-puncture"
+      }
+    },
+    {
+      "set": "race_realistic_strategy",
       "when": {
         "intensity": "realistic",
         "edition": "strategy"
       }
     },
     {
-      "set": "spicy_standard",
-      "when": {
-        "intensity": "spicy",
-        "edition": "standard"
-      }
-    },
-    {
-      "set": "spicy_no-pit-puncture",
-      "when": {
-        "intensity": "spicy",
-        "edition": "no-pit-puncture"
-      }
-    },
-    {
-      "set": "spicy_strategy",
+      "set": "race_spicy_strategy",
       "when": {
         "intensity": "spicy",
         "edition": "strategy"
       }
     },
     {
-      "set": "chaos_standard",
-      "when": {
-        "intensity": "chaos",
-        "edition": "standard"
-      }
-    },
-    {
-      "set": "chaos_no-pit-puncture",
-      "when": {
-        "intensity": "chaos",
-        "edition": "no-pit-puncture"
-      }
-    },
-    {
-      "set": "chaos_strategy",
+      "set": "race_chaos_strategy",
       "when": {
         "intensity": "chaos",
         "edition": "strategy"
       }
     },
     {
-      "set": "mayhem_standard",
+      "set": "race_mayhem_strategy",
       "when": {
         "intensity": "mayhem",
-        "edition": "standard"
+        "edition": "strategy"
       }
     },
     {
-      "set": "mayhem_no-pit-puncture",
+      "set": "race_realistic_strategy_c",
       "when": {
-        "intensity": "mayhem",
-        "edition": "no-pit-puncture"
+        "intensity": "custom",
+        "race_level": "realistic",
+        "edition": "strategy"
       }
     },
     {
-      "set": "mayhem_strategy",
+      "set": "race_spicy_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "spicy",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "race_chaos_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "chaos",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "race_mayhem_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "race_level": "mayhem",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "strategy_realistic_strategy",
+      "when": {
+        "intensity": "realistic",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "strategy_spicy_strategy",
+      "when": {
+        "intensity": "spicy",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "strategy_chaos_strategy",
+      "when": {
+        "intensity": "chaos",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "strategy_mayhem_strategy",
       "when": {
         "intensity": "mayhem",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "strategy_realistic_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "realistic",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "strategy_spicy_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "spicy",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "strategy_chaos_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "chaos",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "strategy_mayhem_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "strategy_level": "mayhem",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "tyres_realistic_strategy",
+      "when": {
+        "intensity": "realistic",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "tyres_spicy_strategy",
+      "when": {
+        "intensity": "spicy",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "tyres_chaos_strategy",
+      "when": {
+        "intensity": "chaos",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "tyres_mayhem_strategy",
+      "when": {
+        "intensity": "mayhem",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "tyres_realistic_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "realistic",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "tyres_spicy_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "spicy",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "tyres_chaos_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "chaos",
+        "edition": "strategy"
+      }
+    },
+    {
+      "set": "tyres_mayhem_strategy_c",
+      "when": {
+        "intensity": "custom",
+        "tyres_level": "mayhem",
         "edition": "strategy"
       }
     }

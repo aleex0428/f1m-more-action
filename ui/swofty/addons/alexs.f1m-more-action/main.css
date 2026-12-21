@@ -1,5 +1,5 @@
-/* More Action in-race badge, in the "Velocidad" logo style: heavy italic, white on dark, red speed stroke.
-   Gameface: flexbox only, sizes in vh, no var() with a fallback. */
+/* More Action in-race badge and race summary, in the "Velocidad" logo style: heavy italic, white on dark, a speed
+   stroke in the intensity's colour. Gameface: flexbox only, sizes in vh, no var() with a fallback. */
 .ma-badge {
     display: flex;
     flex-direction: row;
@@ -14,7 +14,8 @@
 
 .ma-badge-name,
 .ma-badge-intensity,
-.ma-badge-edition {
+.ma-badge-edition,
+.ma-summary-item {
     font-family: F1Font;
     font-style: italic;
     font-weight: bold;
@@ -31,5 +32,51 @@
 
 .ma-badge-edition {
     margin-left: 1vh;
-    color: #e8402f;
+    color: #b9bcc4;
+}
+
+.ma-badge-levels {
+    margin-left: 1vh;
+    font-family: F1Font;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1.3vh;
+    letter-spacing: 0.1vh;
+    color: #b9bcc4;
+}
+
+.ma-summary-item {
+    margin-left: 1.2vh;
+}
+
+/* One colour per intensity, on the stroke and the intensity's name. */
+.ma-realistic { border-left-color: #3ccf6e; }
+.ma-realistic .ma-badge-intensity { color: #3ccf6e; border-left-color: #3ccf6e; }
+.ma-spicy { border-left-color: #f5b82e; }
+.ma-spicy .ma-badge-intensity { color: #f5b82e; border-left-color: #f5b82e; }
+.ma-chaos { border-left-color: #f2772a; }
+.ma-chaos .ma-badge-intensity { color: #f2772a; border-left-color: #f2772a; }
+.ma-mayhem { border-left-color: #e8402f; }
+.ma-mayhem .ma-badge-intensity { color: #e8402f; border-left-color: #e8402f; }
+.ma-custom { border-left-color: #BF5AF2; }
+.ma-custom .ma-badge-intensity { color: #BF5AF2; border-left-color: #BF5AF2; }
+
+/* In and out: 0.4 s in, 0.5 s out (FADE_MS in main.js). */
+@keyframes ma-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ma-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.ma-fade-in {
+    animation: ma-in 0.4s ease-out;
+}
+
+.ma-fade-out {
+    animation: ma-out 0.5s ease-in;
+    opacity: 0;
 }

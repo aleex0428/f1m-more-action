@@ -3,9 +3,17 @@
 Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic
 weather and far more overtaking. By Alex Sanchez.
 
-- **Addon:** `alexs.f1m-more-action` 1.3.3, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
-- **Settings:** Intensity (Realistic, Spicy, Chaos, Mayhem) and Edition (Standard, No extra punctures or pit errors,
-  Strategy). A change applies the next time the game starts.
+- **Addon:** `alexs.f1m-more-action` 1.3.4, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
+- **Settings:**
+  - Intensity: Realistic, Spicy, Chaos, Mayhem or Custom.
+  - With Custom, three more options pick the intensity of Race action, Strategy and Tyres separately. Mixes are not
+    calibrated.
+  - Edition: Standard, No extra punctures or pit errors, or Strategy.
+  - A change applies the next time the game starts.
+- **In race:** a badge with the intensity and edition at the start of each session (In-race badge, and Badge sessions
+  for every session or race and sprint only), and a summary at the chequered flag of every race and sprint: safety
+  cars, virtual safety cars, red flags, retirements and overtakes (Race summary). Both only show; they never change
+  the race.
 
 ## Custom tracks and your saves
 
@@ -14,6 +22,14 @@ track they are built on, so More Action applies there just as it does on that ba
 to your save or the game database, only to the race simulation files, so turning it on or off won't damage a career.
 The only risk with a custom track is turning its addon off while the track is still on a career's calendar (the
 launcher warns you).
+
+## Mods that don't mix with it
+
+More Action reworks the race simulation, so don't use it together with another race-sim mod such as Realistic Racing
+(Overtake.gg): its `RRacing` paks change the same race simulation, and a startup crash was reported with both
+installed. To go back to a clean game, move its `RRacing` files out of `Content\Paks`. Realistic Racing also ships a
+modified `F1Manager24.exe`: if you installed it, restore the original too (Steam: Properties > Installed Files >
+Verify integrity of game files).
 
 ## How it is built
 
