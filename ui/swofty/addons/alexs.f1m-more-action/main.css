@@ -35,8 +35,20 @@
     color: #b9bcc4;
 }
 
+/* Custom: the line on top, its three levels under it. */
+.ma-stack {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.ma-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
 .ma-badge-levels {
-    margin-left: 1vh;
+    margin-top: 0.3vh;
     font-family: F1Font;
     font-style: italic;
     font-weight: bold;

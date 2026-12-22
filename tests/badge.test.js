@@ -203,7 +203,8 @@ test("Custom con edición: la edición sale también", () => {
     const std = fakeStd(Object.assign({}, CUSTOM, { edition: "strategy" }));
     loadAmd(MAIN).load(std);
     std.events.emit("session:start", { kind: "race" });
-    assert.match(render(std), /CUSTOM[\s\S]*RACE MAYHEM[\s\S]*STRATEGY/);
+    assert.match(render(std), /CUSTOM[\s\S]*STRATEGY[\s\S]*RACE MAYHEM · STRATEGY SPICY/, "la edición arriba, los niveles debajo");
+    assert.ok(classes(std).includes("ma-stack"));
 });
 
 test("una intensidad normal no lleva niveles", () => {
@@ -212,4 +213,5 @@ test("una intensidad normal no lleva niveles", () => {
     std.events.emit("session:start", { kind: "race" });
     assert.doesNotMatch(render(std), /RACE MAYHEM/);
     assert.ok(!classes(std).includes("ma-badge-levels"));
+    assert.ok(!classes(std).includes("ma-stack"), "una sola línea");
 });

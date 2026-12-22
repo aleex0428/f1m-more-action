@@ -3,7 +3,7 @@
 Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic
 weather and far more overtaking. By Alex Sanchez.
 
-- **Addon:** `alexs.f1m-more-action` 1.3.4, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
+- **Addon:** `alexs.f1m-more-action` 1.3.5, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
 - **Settings:**
   - Intensity: Realistic, Spicy, Chaos, Mayhem or Custom.
   - With Custom, three more options pick the intensity of Race action, Strategy and Tyres separately. Mixes are not

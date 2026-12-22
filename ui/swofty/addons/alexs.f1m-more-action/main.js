@@ -2,7 +2,7 @@
 // - The badge: at the start of a session it shows, for a few seconds, the intensity and edition the game was started
 //   with ("MORE ACTION · CHAOS · STRATEGY"; Custom adds the three levels), in the intensity's colour, fading in and out.
 // - The summary: at the chequered flag of a race or sprint, for 10 s, what that race had: safety cars, virtual safety
-//   cars, red flags, retirements and overtakes, counted from the session's own start.
+//   cars, red flags, retirements and overtakes, counted from the session's own start. Custom adds its levels too.
 // The values are read once in load(): a setting changed with the game running only mounts a different pak set the
 // next time the game starts, so both must say what is loaded.
 define(["require", "exports"], function (require, exports) {
@@ -71,6 +71,13 @@ define(["require", "exports"], function (require, exports) {
             return;
         std.css("main.css");
         const h = std.h;
+        // One line. Custom puts its three levels on a second line under it, so the widest mix (three REALISTIC with
+        // NO EXTRA PUNCTURES) takes half the width.
+        const strip = (className, items) => levels
+            ? h("div", { className: "ma-badge ma-stack " + className },
+                h("div", { className: "ma-row" }, items),
+                h("span", { className: "ma-badge-levels" }, levels))
+            : h("div", { className: "ma-badge " + className }, items);
 
         if (wantBadge) {
             const badge = shown(std, SHOW_MS);
@@ -87,11 +94,10 @@ define(["require", "exports"], function (require, exports) {
             const Badge = () => {
                 if (!badge.phase || !intensity || edition === null)
                     return null;
-                return h("div", { className: "ma-badge " + tone + " " + badge.fade() },
-                    h("span", { className: "ma-badge-name" }, "MORE ACTION"),
-                    h("span", { className: "ma-badge-intensity" }, intensity),
-                    levels ? h("span", { className: "ma-badge-levels" }, levels) : null,
-                    edition ? h("span", { className: "ma-badge-edition" }, edition) : null);
+                return strip(tone + " " + badge.fade(), [
+                    h("span", { key: "name", className: "ma-badge-name" }, "MORE ACTION"),
+                    h("span", { key: "intensity", className: "ma-badge-intensity" }, intensity),
+                    edition ? h("span", { key: "edition", className: "ma-badge-edition" }, edition) : null]);
             };
             std.ui.mount("raceweekend.top", Badge, {}, { live: true });
         }
@@ -141,10 +147,10 @@ define(["require", "exports"], function (require, exports) {
                 if (count.dnf) items.push(count.dnf + " DNF");
                 if (count.overtakes) items.push(plural(count.overtakes, "OVERTAKE", "OVERTAKES"));
                 if (!items.length) items.push("CLEAN RACE");
-                return h("div", { className: "ma-badge ma-summary " + tone + " " + summary.fade() },
-                    h("span", { className: "ma-badge-name" }, "MORE ACTION"),
-                    intensity ? h("span", { className: "ma-badge-intensity" }, intensity) : null,
-                    items.map((t, i) => h("span", { key: i, className: "ma-summary-item" }, t)));
+                return strip("ma-summary " + tone + " " + summary.fade(), [
+                    h("span", { key: "name", className: "ma-badge-name" }, "MORE ACTION"),
+                    intensity ? h("span", { key: "intensity", className: "ma-badge-intensity" }, intensity) : null
+                ].concat(items.map((t, i) => h("span", { key: i, className: "ma-summary-item" }, t))));
             };
             std.ui.mount("raceweekend.top", Summary, {}, { live: true });
         }

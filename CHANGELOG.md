@@ -1,3 +1,14 @@
+# 1.3.5
+
+The "No extra punctures or pit errors" edition covers hits too, and a tidier race summary and badge for Custom.
+
+- **Race summary with Custom:** it now also says the three levels it was raced with (race, strategy and tyres).
+- **Shorter Custom badge:** the levels go on a second line, so the badge takes about half the width.
+- **"No extra punctures or pit errors" also covers hits and spins.** A fresh tyre never punctures from wear, but a hit, a
+  spin or a lockup can ruin it, and that edition still made it easier. What those do to the tyres is now exactly the base
+  game's. The other editions don't change. The edition applies after you close the game and start it again with Play: the
+  badge says NO EXTRA PUNCTURES when it's on.
+
 # 1.3.4
 
 Softer tyres, a new Intensity "Custom", and the race summary and badge.

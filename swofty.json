@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "alexs.f1m-more-action",
   "name": "More Action",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "author": "Alex Sanchez",
   "description": "Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic weather and far more overtaking. Pick how far it goes and which edition in its settings.",
   "license": "UNLICENSED",
@@ -52,7 +52,7 @@
       "id": "edition",
       "type": "choice",
       "label": "Edition",
-      "description": "Standard: the intensity as it is. No extra punctures or pit errors: punctures and pit stops as the base game ships them. Strategy: spread-out stints and a sharper tyre cliff; the riskiest, try a short season first. Applies the next time the game starts.",
+      "description": "Standard: the intensity as it is. No extra punctures or pit errors: punctures, tyre damage from hits and pit stops as in the base game. Strategy: spread-out stints and a sharper tyre cliff; the riskiest. Applies the next time the game starts.",
       "values": [
         {
           "value": "standard",
