@@ -63,7 +63,7 @@ function fakeStd(options) {
 }
 
 function trees(std) {
-    return std.mounts.map((m) => std.h(m.comp, { std }));
+    return std.mounts.map((m) => std.h(m.comp, Object.assign({ std }, m.props)));
 }
 
 // The text of every mounted component, joined.

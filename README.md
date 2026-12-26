@@ -1,19 +1,54 @@
 # More Action for F1 Manager 2024 (Swofty Launcher)
 
 Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic
-weather and far more overtaking. By Alex Sanchez.
+weather and far more overtaking. And you don't miss any of it: an action card finds the best thing going on, takes the camera
+there, and every race ends with its story. By Alex Sanchez.
 
-- **Addon:** `alexs.f1m-more-action` 1.3.5, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
+- **Addon:** `alexs.f1m-more-action` 1.4.0, for F1 Manager 2024 (game version 1.11) on Swofty Launcher 1.12 or later
 - **Settings:**
   - Intensity: Realistic, Spicy, Chaos, Mayhem or Custom.
   - With Custom, three more options pick the intensity of Race action, Strategy and Tyres separately. Mixes are not
     calibrated.
   - Edition: Standard, No extra punctures or pit errors, or Strategy.
   - A change applies the next time the game starts.
-- **In race:** a badge with the intensity and edition at the start of each session (In-race badge, and Badge sessions
-  for every session or race and sprint only), and a summary at the chequered flag of every race and sprint: safety
-  cars, virtual safety cars, red flags, retirements and overtakes (Race summary). Both only show; they never change
-  the race.
+- **In race:** the action card, the end panel, the race story and the badge (below). They only show, and move the camera when
+  you ask; they never change the race.
+
+## The action card
+
+In races and sprints, between your two drivers' panels, one card shows the best thing going on right now:
+
+- **Battle:** two cars or more within a second of each other, with their gaps and the place they fight for.
+- **Hunting:** a car closing in on the one ahead, lap after lap.
+- **Climbing:** four places or more won on track in a few laps.
+- **New leader** and **Retirement**, as they happen.
+
+**WATCH** points the race camera at it, as a click on the timing tower does. **AUTO** keeps doing it by itself, as a TV director
+would: each shot lasts ten seconds at least, and nothing moves in the pause, under a red flag or with a menu open. Move the
+camera yourself and AUTO switches off: you are in charge. Your own cars show in white. With nothing going on, there is no card;
+on the first lap and behind the safety car, when everybody runs together, battles don't count.
+
+The buttons need the mouse. With a pad, **Auto camera** in the SWOFTY menu switches AUTO on and off, during a race too, and the
+race story is a page of the same menu.
+
+Settings: **Action card**, and **Auto camera** (off) for AUTO from the start of every race.
+
+## The end panel and the race story
+
+At the chequered flag, a panel gives the race an **action score** out of 100 (from QUIET to UNFORGETTABLE), with its safety cars,
+red flags, retirements and overtakes, the two drivers who ran closest for longest and the biggest climb. The score is for the show, not for your
+result: overtakes, lead changes and laps of battle count most, measured against the length of the race. **Race summary**
+switches the panel off.
+
+**Race story** is a page of the SWOFTY menu: the start, the lead changes, the safety cars, the retirements, the battles, the
+climbs, the fastest lap and the finish, lap by lap. It is there during the race too, and the last race stays until the
+next one ends, also in the team hub and after closing the game. A race you load half way through, or simulate part of, has no story,
+score or end panel, since a part of it would be missing.
+
+## The badge
+
+The intensity and edition the game was started with, for a few seconds at the start of each session (**In-race badge**, and
+**Badge sessions** for every session or race and sprint only).
 
 ## Custom tracks and your saves
 
@@ -33,25 +68,20 @@ Verify integrity of game files).
 
 ## How it is built
 
-A `pak` addon: `paks/` holds twelve prebuilt Unreal pak sets (`<intensity>_<edition>.pak/.utoc/.ucas`), and
-`swofty.json` mounts the one the two settings name (`paks` with `when`). They change the game's race simulation data
+A `pak` and `ui` addon: `paks/` holds the prebuilt Unreal pak sets, three blocks (race, strategy, tyres) for each intensity and
+edition, and `swofty.json` mounts the ones the settings name (`paks` with `when`). `ui/` holds the interface, one JavaScript
+module on Swofty Std (`std.race`, `std.events`, `std.ui`), and `registry/` its page of the SWOFTY menu. They change the game's race simulation data
 (`F1Manager24/Content/RaceSim/...` and two pit stop error curves), never its database.
 
 ## Where the numbers live
 
-The mod is made in the author's own pipeline, `C:\Users\alexs\Desktop\Games Mods\games\F1Manager24\` (see its
-`CONTEXTO.md`): the numbers are in `build/variants.py`, the texts in `build/docs.py`, the roadmap in `build/roadmap.md`,
-and `powershell -File build/build.ps1 -Version X.Y` builds `dist/vX.Y/`. This folder is the Swofty Launcher addon made from
-that build: `python -I tools/f1m.py import-dist X.Y --apply` copies its twelve variants in as the pak sets, after comparing
-them package by package with what is here (1.3 compares equal to what Swofty published).
+The race simulation's numbers are made in the author's own pipeline, which is not in this repository: it builds the pak sets,
+and a tool copies them here after comparing them package by package with the last version's.
 
-## Working on it (this project)
+## Working on it
 
 ```text
-python -I tools/f1m.py inventory f1m-more-action        what each set holds and how the sets differ
-python -I tools/f1m.py check f1m-more-action            the manifest, every set and every combination of settings
-python -I tools/f1m.py pack f1m-more-action             dist/alexs.f1m-more-action-<version>.zip for publishing
-python -I tools/f1m.py install f1m-more-action          (plan only; --apply installs it in an F1 Manager 2024 profile)
+node --test tests/        the interface: whole made-up races through the card, the camera and the story (tests/sim.js)
 ```
 
 Publishing is done by the author at https://publish.f1.swofty.net (the listing's publisher is his account).

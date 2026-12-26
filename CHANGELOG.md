@@ -1,3 +1,30 @@
+# 1.4.0
+
+More Action makes the action; now it also makes sure you don't miss it. The race simulation is exactly the 1.3.5 one.
+
+**Added**
+- **The action card.** In races and sprints, one card between your drivers' panels shows the best thing going on: a battle, a
+  hunt, a climb, a new leader or a retirement, with the cars and their gaps. **WATCH** takes the camera there.
+- **AUTO.** The camera follows the action by itself, as a TV director would, with shots of ten seconds at least. Move the
+  camera yourself and it switches off. Off by default; the **Auto camera** setting turns it on for every race, and works during
+  one too: the card's buttons need the mouse, so it is the way with a pad.
+- **The race story.** A page of the SWOFTY menu tells the race lap by lap: the start, lead changes, safety cars, retirements,
+  battles, climbs, the fastest lap and the finish. The last race stays, also in the team hub and after closing the game.
+- **An action score** out of 100 for every race, for the show and not for your result.
+
+**Changed**
+- **A new end of race:** the one-line summary is now a panel with the score, the counts, the closest rivals and the biggest
+  climb, and a button to the race story.
+- The badge has the same new look.
+- The settings of the badge and the race summary act at once when changed in the SWOFTY menu.
+- Needs Swofty Std 1.2 (Swofty Launcher 1.12 or later).
+
+**Fixed**
+- **The badge and the summary asked for a font the game doesn't have** (its heavy one, in italics), so they could show in
+  another one. They use the game's own heavy font now.
+- **The summary stayed on screen** with the game's HIDE UI, over a menu or over the results.
+- **Half a race could count as a whole one:** left before its end, started again, or with part of it simulated.
+
 # 1.3.5
 
 The "No extra punctures or pit errors" edition covers hits too, and a tidier race summary and badge for Custom.

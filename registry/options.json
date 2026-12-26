@@ -1,0 +1,14 @@
+{
+  "records": [
+    {
+      "registry": "option",
+      "key": "last_story",
+      "data": {
+        "type": "text",
+        "label": "Last race story",
+        "default": "",
+        "hidden": true
+      }
+    }
+  ]
+}

@@ -1,94 +1,137 @@
-/* More Action in-race badge and race summary, in the "Velocidad" logo style: heavy italic, white on dark, a speed
-   stroke in the intensity's colour. Gameface: flexbox only, sizes in vh, no var() with a fallback. */
+/* More Action: the badge, the action card, the end panel and the race story's page. The logo's "Velocidad" for the names
+   (heavy, leaning), the game's own dark panels, and one colour an intensity.
+   The game has two fonts to use, each in one weight and no italic: F1Font, and DisplayFont for what is heavy. What leans is
+   skewed, as the game does it.
+   Gameface: flexbox only, no gap, no var() with a fallback. Sizes in rem, the game's own unit (1 rem = 18 px at 1080p): they
+   follow the panels around them on any screen shape. No text under 0.78 rem (14 px). */
+
+/* one colour an intensity */
+.ma-realistic { border-left-color: #3ccf6e; }
+.ma-realistic .ma-badge-intensity, .ma-realistic .ma-score { color: #3ccf6e; }
+.ma-realistic .ma-meter-fill { background-color: #3ccf6e; }
+.ma-spicy { border-left-color: #f5b82e; }
+.ma-spicy .ma-badge-intensity, .ma-spicy .ma-score { color: #f5b82e; }
+.ma-spicy .ma-meter-fill { background-color: #f5b82e; }
+.ma-chaos { border-left-color: #f2772a; }
+.ma-chaos .ma-badge-intensity, .ma-chaos .ma-score { color: #f2772a; }
+.ma-chaos .ma-meter-fill { background-color: #f2772a; }
+.ma-mayhem { border-left-color: #ff5140; }
+.ma-mayhem .ma-badge-intensity, .ma-mayhem .ma-score { color: #ff5140; }
+.ma-mayhem .ma-meter-fill { background-color: #ff5140; }
+.ma-custom { border-left-color: #cb76f8; }
+.ma-custom .ma-badge-intensity, .ma-custom .ma-score { color: #cb76f8; }
+.ma-custom .ma-meter-fill { background-color: #cb76f8; }
+.ma-unknown { border-left-color: #f2f3f8; }
+.ma-unknown .ma-score { color: #f2f3f8; }
+.ma-unknown .ma-meter-fill { background-color: #f2f3f8; }
+
+.ma-label { font-family: F1Font; font-size: 0.8rem; color: #b4b8ce; }
+
+/* the badge */
 .ma-badge {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-top: 1.2vh;
-    padding: 0.5vh 1.6vh 0.5vh 1.2vh;
-    background-color: rgba(22, 24, 29, 0.92);
-    border-left: 0.5vh solid #e8402f;
-    border-radius: 0.4vh;
-    transform: skewX(-12deg);
-}
-
-.ma-badge-name,
-.ma-badge-intensity,
-.ma-badge-edition,
-.ma-summary-item {
-    font-family: F1Font;
-    font-style: italic;
-    font-weight: bold;
-    font-size: 1.6vh;
-    letter-spacing: 0.1vh;
-    color: #f2f2f2;
-}
-
-.ma-badge-intensity {
-    margin-left: 1.2vh;
-    padding-left: 1.2vh;
-    border-left: 0.3vh solid #e8402f;
-}
-
-.ma-badge-edition {
-    margin-left: 1vh;
-    color: #b9bcc4;
-}
-
-/* Custom: the line on top, its three levels under it. */
-.ma-stack {
     flex-direction: column;
     align-items: flex-start;
+    margin-top: 0.7rem;
+    padding: 0.5rem 1.2rem 0.5rem 0.9rem;
+    background-color: rgba(20, 21, 36, 0.95);
+    border-left-width: 0.4rem;
+    border-left-style: solid;
+    border-radius: 0.3rem;
 }
+.ma-row { display: flex; flex-direction: row; align-items: center; }
+.ma-badge-name, .ma-badge-intensity, .ma-badge-edition {
+    font-family: DisplayFont;
+    transform: skewX(-10deg);
+    font-size: 1.05rem;
+    color: #f2f3f8;
+}
+.ma-badge-intensity { margin-left: 0.8rem; }
+.ma-badge-edition { margin-left: 0.8rem; color: #b4b8ce; }
+.ma-badge-levels { margin-top: 0.2rem; font-family: DisplayFont; font-size: 0.8rem; color: #b4b8ce; }
 
-.ma-row {
+/* the action card: between the two driver panels, over the speed and camera controls */
+.ma-card {
     display: flex;
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    width: 33.6rem;
+    height: 5.2rem;
+    margin-bottom: 4.3rem;
+    background-color: rgba(20, 21, 36, 0.95);
+    border-left-width: 0.4rem;
+    border-left-style: solid;
+    border-radius: 0.3rem;
+    pointer-events: auto;
 }
+/* paused, the game shows its HIDE UI prompt there: the card makes room */
+.ma-up { margin-bottom: 8.3rem; }
+.ma-card-line { display: flex; flex-direction: row; align-items: center; height: 2.3rem; padding: 0.2rem 0.5rem 0 0.8rem; }
+.ma-card-cars { height: 2.9rem; padding: 0 0.5rem 0.4rem 0.6rem; }
+.ma-card-kind { font-family: DisplayFont; transform: skewX(-10deg); font-size: 1.1rem; }
+.ma-card-text { margin-left: 0.7rem; font-family: F1Font; font-size: 0.88rem; color: #b4b8ce; }
+.ma-card-battle .ma-card-kind { color: #ff9a55; }
+.ma-card-hunt .ma-card-kind, .ma-card-leader .ma-card-kind { color: #ffd24a; }
+.ma-card-climb .ma-card-kind { color: #3ccf6e; }
+.ma-card-out .ma-card-kind { color: #ff6f62; }
+.ma-chip { display: flex; flex-direction: row; align-items: center; flex-shrink: 0; height: 2.1rem; padding-right: 0.45rem; background-color: rgba(255, 255, 255, 0.08); border-radius: 0.2rem; overflow: hidden; }
+.ma-chip-team { width: 0.28rem; height: 2.1rem; margin-right: 0.45rem; background-color: #b4b8ce; }
+.ma-chip-place { margin-right: 0.35rem; font-family: F1Font; font-size: 0.8rem; color: #b4b8ce; }
+.ma-chip-code { font-family: DisplayFont; font-size: 1.02rem; color: #f2f3f8; }
+.ma-me { background-color: #f2f3f8; }
+.ma-me .ma-chip-place { color: #4b4e66; }
+.ma-me .ma-chip-code { color: #14152a; }
+.ma-gap { padding: 0 0.35rem; font-family: DisplayFont; font-size: 0.88rem; color: #ffd24a; }
+.ma-note { margin-left: 0.8rem; font-family: F1Font; font-size: 0.95rem; color: #e4e6f2; }
+.ma-auto { display: flex; flex-direction: row; align-items: center; margin-left: auto; height: 1.9rem; padding: 0 0.7rem; border-radius: 0.2rem; font-family: DisplayFont; font-size: 0.84rem; color: #b4b8ce; cursor: pointer; pointer-events: auto; }
+.ma-auto:hover { background-color: rgba(255, 255, 255, 0.12); color: #f2f3f8; }
+.ma-dot { width: 0.56rem; height: 0.56rem; margin-right: 0.5rem; border-radius: 0.28rem; background-color: #5b5f7a; }
+.ma-on { color: #f2f3f8; }
+.ma-on .ma-dot { background-color: #ff4b3a; }
+.ma-watch { display: flex; flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0; margin-left: auto; width: 5.6rem; height: 2.1rem; border-radius: 0.2rem; background-color: #f2f3f8; font-family: DisplayFont; font-size: 0.84rem; color: #14152a; cursor: pointer; pointer-events: auto; }
+.ma-watch:hover { background-color: #ffd24a; }
+.ma-there, .ma-there:hover { background-color: rgba(60, 207, 110, 0.16); color: #3ccf6e; cursor: default; }
 
-.ma-badge-levels {
-    margin-top: 0.3vh;
-    font-family: F1Font;
-    font-style: italic;
-    font-weight: bold;
-    font-size: 1.3vh;
-    letter-spacing: 0.1vh;
-    color: #b9bcc4;
-}
+/* the end panel */
+.ma-end { display: flex; flex-direction: column; width: 48rem; margin-top: 5.4rem; background-color: rgba(20, 21, 36, 0.96); border-radius: 0.4rem; overflow: hidden; pointer-events: auto; }
+.ma-meter { width: 100%; height: 0.28rem; background-color: rgba(255, 255, 255, 0.12); }
+.ma-meter-fill { height: 0.28rem; }
+.ma-end-top { display: flex; flex-direction: row; align-items: center; padding: 0.7rem 1.2rem; }
+.ma-score { font-family: DisplayFont; transform: skewX(-10deg); font-size: 3.2rem; }
+.ma-end-word { display: flex; flex-direction: column; margin-left: 1rem; }
+.ma-word { font-family: DisplayFont; transform: skewX(-10deg); font-size: 1.35rem; color: #f2f3f8; }
+.ma-numbers { display: flex; flex-direction: row; margin-left: auto; }
+.ma-number { display: flex; flex-direction: column; align-items: center; margin-left: 1.2rem; }
+.ma-number-value { font-family: DisplayFont; font-size: 1.5rem; color: #f2f3f8; }
+.ma-end-facts { display: flex; flex-direction: row; border-top-width: 0.06rem; border-top-style: solid; border-top-color: rgba(255, 255, 255, 0.12); }
+.ma-fact { display: flex; flex-direction: column; justify-content: center; width: 17.4rem; padding: 0.6rem 1.2rem; }
+.ma-fact-text { margin-top: 0.15rem; font-family: DisplayFont; font-size: 0.95rem; color: #f2f3f8; }
+.ma-open { display: flex; align-items: center; justify-content: center; flex: 1; background-color: #f2f3f8; font-family: DisplayFont; font-size: 0.88rem; color: #14152a; cursor: pointer; pointer-events: auto; }
+.ma-open:hover { background-color: #ffd24a; }
 
-.ma-summary-item {
-    margin-left: 1.2vh;
-}
-
-/* One colour per intensity, on the stroke and the intensity's name. */
-.ma-realistic { border-left-color: #3ccf6e; }
-.ma-realistic .ma-badge-intensity { color: #3ccf6e; border-left-color: #3ccf6e; }
-.ma-spicy { border-left-color: #f5b82e; }
-.ma-spicy .ma-badge-intensity { color: #f5b82e; border-left-color: #f5b82e; }
-.ma-chaos { border-left-color: #f2772a; }
-.ma-chaos .ma-badge-intensity { color: #f2772a; border-left-color: #f2772a; }
-.ma-mayhem { border-left-color: #e8402f; }
-.ma-mayhem .ma-badge-intensity { color: #e8402f; border-left-color: #e8402f; }
-.ma-custom { border-left-color: #BF5AF2; }
-.ma-custom .ma-badge-intensity { color: #BF5AF2; border-left-color: #BF5AF2; }
+/* the race story's page, inside the SWOFTY menu's panel (some 50 rem wide, and it scrolls) */
+.ma-page { display: flex; flex-direction: column; width: 100%; padding: 0.5rem 0.6rem; }
+.ma-empty { font-family: F1Font; font-size: 1rem; color: #b4b8ce; }
+.ma-page-top { display: flex; flex-direction: row; align-items: center; padding: 0.4rem 1rem; background-color: rgba(255, 255, 255, 0.06); border-radius: 0.3rem; }
+.ma-page-facts { display: flex; flex-direction: row; margin-top: 0.4rem; }
+.ma-box { display: flex; flex-direction: column; flex: 1; margin-right: 0.4rem; padding: 0.6rem 0.8rem; background-color: rgba(255, 255, 255, 0.06); border-radius: 0.3rem; }
+.ma-box-last { flex: 0 0 auto; margin-right: 0; }
+.ma-page-title { display: flex; flex-direction: row; align-items: center; margin: 0.8rem 0 0.4rem 0; font-family: DisplayFont; font-size: 1.15rem; color: #f2f3f8; }
+.ma-page-sub { margin-left: 0.8rem; }
+.ma-page-levels { margin-bottom: 0.4rem; }
+.ma-line { display: flex; flex-direction: row; align-items: center; min-height: 2.1rem; margin-bottom: 0.2rem; background-color: rgba(255, 255, 255, 0.05); border-radius: 0.2rem; }
+.ma-line-lap { width: 5rem; padding-left: 0.8rem; font-family: DisplayFont; font-size: 0.82rem; color: #b4b8ce; }
+.ma-line-tag { width: 9rem; font-family: DisplayFont; transform: skewX(-10deg); font-size: 0.85rem; color: #b4b8ce; }
+.ma-line-text { flex: 1; padding-right: 0.8rem; font-family: F1Font; font-size: 0.9rem; color: #f2f3f8; }
+.ma-quiet { padding-left: 0.8rem; color: #b4b8ce; }
+.ma-tag-lead, .ma-tag-sc, .ma-tag-vsc { color: #ffd24a; }
+.ma-tag-red, .ma-tag-out { color: #ff6f62; }
+.ma-tag-fast { color: #cb8dff; }
+.ma-tag-battle { color: #ff9a55; }
+.ma-tag-climb { color: #3ccf6e; }
+.ma-tag-finish { color: #f2f3f8; }
 
 /* In and out: 0.4 s in, 0.5 s out (FADE_MS in main.js). */
-@keyframes ma-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes ma-out {
-    from { opacity: 1; }
-    to { opacity: 0; }
-}
-
-.ma-fade-in {
-    animation: ma-in 0.4s ease-out;
-}
-
-.ma-fade-out {
-    animation: ma-out 0.5s ease-in;
-    opacity: 0;
-}
+@keyframes ma-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ma-out { from { opacity: 1; } to { opacity: 0; } }
+.ma-fade-in { animation: ma-in 0.4s ease-out; }
+.ma-fade-out { animation: ma-out 0.5s ease-in; opacity: 0; }

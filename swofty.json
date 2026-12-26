@@ -2,9 +2,9 @@
   "schema_version": 1,
   "id": "alexs.f1m-more-action",
   "name": "More Action",
-  "version": "1.3.5",
+  "version": "1.4.0",
   "author": "Alex Sanchez",
-  "description": "Races that are more eventful: more safety cars and flags, more incidents, mechanical failures that bite, dynamic weather and far more overtaking. Pick how far it goes and which edition in its settings.",
+  "description": "Races that are more eventful: more safety cars and flags, incidents, failures that bite, dynamic weather and far more overtaking. An action card with a camera that finds the battles, and the story of every race.",
   "license": "UNLICENSED",
   "repository": "https://github.com/aleex0428/f1m-more-action",
   "kind": [
@@ -14,7 +14,7 @@
   "category": "gameplay",
   "compat": {
     "game": "f1_manager_24",
-    "std": "^1"
+    "std": "^1.2"
   },
   "entry": "swofty/addons/alexs.f1m-more-action/main.js",
   "icon": "icon.png",
@@ -145,6 +145,20 @@
       "default": "realistic"
     },
     {
+      "id": "action_card",
+      "type": "toggle",
+      "label": "Action card",
+      "description": "In races and sprints, shows the best thing going on (a battle, a hunt, a climb, a new leader, a retirement). WATCH points the camera at it, and AUTO keeps doing it until you move the camera.",
+      "default": true
+    },
+    {
+      "id": "auto_camera",
+      "type": "toggle",
+      "label": "Auto camera",
+      "description": "Every race and sprint starts with AUTO on: the camera follows the action until you move it. Changed during a race, it acts at once: with a pad, this is the way to AUTO, since the card's buttons need the mouse.",
+      "default": false
+    },
+    {
       "id": "race_badge",
       "type": "toggle",
       "label": "In-race badge",
@@ -172,7 +186,7 @@
       "id": "race_summary",
       "type": "toggle",
       "label": "Race summary",
-      "description": "At the chequered flag of every race and sprint, shows for a few seconds what it had: safety cars, virtual safety cars, red flags, retirements and overtakes.",
+      "description": "At the chequered flag of every race and sprint: an action score out of 100, safety cars, red flags, retirements, overtakes, the closest rivals and the biggest climb. The whole story is on the SWOFTY menu's Race story page.",
       "default": true
     }
   ],

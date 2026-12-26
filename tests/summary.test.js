@@ -32,15 +32,14 @@ test("cuadros: cuenta SC, VSC, abandonos y adelantamientos", () => {
     assert.equal(render(std), "", "nada antes de la bandera de cuadros");
     flag(std, "chequered");
     const text = render(std);
-    assert.match(text, /MORE ACTION/);
-    assert.match(text, /CHAOS/);
+    assert.match(text, /More Action score · Chaos/);
     assert.match(text, /\b1 SC\b/);
     assert.match(text, /\b1 VSC\b/);
     assert.match(text, /\b2 DNF\b/);
     assert.match(text, /\b3 OVERTAKES\b/);
-    assert.doesNotMatch(text, /RED/);
+    assert.match(text, /\b0 RED\b/);
     assert.ok(classes(std).includes("ma-chaos"));
-    assert.equal(std.timers.at(-1).ms, 10000);
+    assert.equal(std.timers.at(-1).ms, 14000);
     std.fireAll();
     assert.equal(render(std), "");
 });
@@ -67,7 +66,7 @@ test("el mismo aviso repetido no cuenta doble", () => {
 test("carrera limpia", () => {
     const std = race();
     flag(std, "chequered");
-    assert.match(render(std), /CLEAN RACE/);
+    assert.match(render(std), /\b0 QUIET\b/);
 });
 
 test("sprint: también", () => {
@@ -109,15 +108,6 @@ test("una carrera nueva empieza las cuentas de cero", () => {
     assert.match(render(std), /\b1 OVERTAKE\b/);
 });
 
-test("fin de sesión sin cuadros: sale igual, y solo una vez", () => {
-    const std = race();
-    std.events.emit("session:end", { kind: "race" });
-    assert.match(render(std), /CLEAN RACE/);
-    const live = std.pending().length;
-    flag(std, "chequered");
-    assert.equal(std.pending().length, live, "no se vuelve a lanzar");
-});
-
 test("apagado: no sale", () => {
     const std = race({ race_summary: false });
     flag(std, "chequered");
@@ -127,15 +117,15 @@ test("apagado: no sale", () => {
 test("con el rótulo apagado, el resumen sigue", () => {
     const std = race({ race_badge: false });
     flag(std, "chequered");
-    assert.match(render(std), /CLEAN RACE/);
+    assert.match(render(std), /\b0 QUIET\b/);
 });
 
 test("intensidad desconocida: sale sin ella y no falla", () => {
     const std = race({ intensity: null, edition: "weird" });
     assert.doesNotThrow(() => flag(std, "chequered"));
     const text = render(std);
-    assert.match(text, /MORE ACTION/);
-    assert.match(text, /CLEAN RACE/);
+    assert.match(text, /More Action score/);
+    assert.match(text, /\b0 QUIET\b/);
 });
 
 test("Custom: el resumen dice CUSTOM y los tres niveles", () => {
@@ -144,18 +134,15 @@ test("Custom: el resumen dice CUSTOM y los tres niveles", () => {
     std.events.emit("session:start", { kind: "race" });
     std.events.emit("flag", { name: "chequered" });
     const text = render(std);
-    assert.match(text, /CUSTOM[\s\S]*CLEAN RACE[\s\S]*RACE MAYHEM · STRATEGY SPICY · TYRES REALISTIC/, "los niveles, debajo");
-    const cls = classes(std);
-    for (const c of ["ma-custom", "ma-stack", "ma-row", "ma-badge-levels"])
-        assert.ok(cls.includes(c), c);
+    assert.match(text, /Custom[\s\S]*RACE MAYHEM · STRATEGY SPICY · TYRES REALISTIC/, "los niveles, debajo");
+    assert.ok(classes(std).includes("ma-custom"));
 });
 
-test("una intensidad normal: el resumen va en una línea y sin niveles", () => {
+test("una intensidad normal: el resumen no lleva niveles", () => {
     const std = fakeStd({ intensity: "chaos", edition: "standard", race_level: "mayhem", race_badge: false });
     loadAmd(MAIN).load(std);
     std.events.emit("session:start", { kind: "race" });
     std.events.emit("flag", { name: "chequered" });
-    assert.match(render(std), /CLEAN RACE/);
+    assert.match(render(std), /\b0 QUIET\b/);
     assert.doesNotMatch(render(std), /RACE MAYHEM/);
-    assert.ok(!classes(std).includes("ma-stack"));
 });
